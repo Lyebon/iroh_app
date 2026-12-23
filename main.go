@@ -23,7 +23,10 @@ type errorResponse struct {
 
 func main() {
 	const dir = "./docs"
-	const port = "8080"
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
 
 	mux := http.NewServeMux()
 	mux.Handle("/", http.FileServer(http.Dir(dir)))
