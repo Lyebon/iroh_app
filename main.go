@@ -59,7 +59,7 @@ func handlerFrases(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	fraseRandom := rand.IntN(len(listaFrases)) + 1
+	fraseRandom := rand.IntN(len(listaFrases))
 	seleccionada := listaFrases[fraseRandom].Frase
 	respondWithJSON(w, http.StatusOK, FrasesResponse{
 		Frase: seleccionada,
