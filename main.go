@@ -22,7 +22,7 @@ type errorResponse struct {
 }
 
 func main() {
-	const dir = "./static"
+	const dir = "./docs"
 	const port = "8080"
 
 	mux := http.NewServeMux()
