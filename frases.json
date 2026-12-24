@@ -1,22 +1,106 @@
 [
-    {
-      "id": 1,
-      "frase": "A veces, la mejor forma de resolver tus problemas es ayudar a otro."
-    },
-    {
-      "id": 2,
-      "frase": "Compartir un té con un desconocido fascinante es un verdadero placer de la vida."
-    },
-    {
-      "id": 3,
-      "frase": "El orgullo no es lo contrario de la vergüenza, sino su origen."
-    },
-    {
-      "id": 4,
-      "frase": "Es importante obtener sabiduría de muchos lugares diferentes."
-    },
-    {
-      "id": 5,
-      "frase": "No tiene nada de malo dejar que quienes te quieren te ayuden."
-    }
-  ]
+  {
+    "id": 1,
+    "frase": "A veces, la mejor forma de resolver tus problemas es ayudar a otro."
+  },
+  {
+    "id": 2,
+    "frase": "Compartir un té con un desconocido fascinante es un verdadero placer de la vida."
+  },
+  {
+    "id": 3,
+    "frase": "El orgullo no es lo contrario de la vergüenza, sino su origen."
+  },
+  {
+    "id": 4,
+    "frase": "Es importante obtener sabiduría de muchos lugares diferentes."
+  },
+  {
+    "id": 5,
+    "frase": "No tiene nada de malo dejar que quienes te quieren te ayuden."
+  },
+  {
+    "id": 6,
+    "frase": "En los momentos más oscuros, la esperanza es algo que uno mismo debe darse."
+  },
+  {
+    "id": 7,
+    "frase": "La verdadera humildad es el único antídoto contra la vergüenza."
+  },
+  {
+    "id": 8,
+    "frase": "La ayuda de los demás puede ser una enorme bendición."
+  },
+  {
+    "id": 9,
+    "frase": "Creo que eres muy sabio al elegir la felicidad y el amor."
+  },
+  {
+    "id": 10,
+    "frase": "La vida sucede estés donde estés, lo decidas o no."
+  },
+  {
+    "id": 11,
+    "frase": "No hay nada malo en una vida de paz y prosperidad. Lo importante es preguntarse qué quiere uno realmente de su vida y por qué."
+  },
+  {
+    "id": 12,
+    "frase": "No hace falta tener una vajilla costosa para disfrutar de un buen té."
+  },
+  {
+    "id": 13,
+    "frase": "Incluso en tiempos difíciles podemos encontrar pequeños motivos para disfrutar."
+  },
+  {
+    "id": 14,
+    "frase": "Hay que saber detenerse, respirar y observar el mundo."
+  },
+  {
+    "id": 15,
+    "frase": "La vida no debe reducirse a perseguir poder, reconocimiento o perfección."
+  },
+  {
+    "id": 16,
+    "frase": "¡El ingrediente secreto es el amor!"
+  },
+  {
+    "id": 17,
+    "frase": "Generalmente, lo mejor es admitir los errores cuando suceden e intentar recuperar el daño causado."
+  },
+  {
+    "id": 18,
+    "frase": "A veces la vida es como un túnel oscuro. No siempre podés ver la luz al final, pero si seguís avanzando, llegarás a un lugar mejor."
+  },
+  {
+    "id": 19,
+    "frase": "Si buscás la luz, muchas veces podés encontrarla. Pero si buscás la oscuridad, eso es todo lo que verás."
+  },
+  {
+    "id": 20,
+    "frase": "Hay razones por las que cada uno de nosotros nace. Tenemos que encontrar esas razones."
+  },
+  {
+    "id": 21,
+    "frase": "El mundo necesita personas que sepan cuidar de los demás."
+  },
+  {
+    "id": 22,
+    "frase": "Si creés que hacer algo está bien, no necesitás avergonzarte de ello."
+  },
+  {
+    "id": 23,
+    "frase": "¿Es realmente tu propio destino o es un destino que alguien más intentó imponerte?"
+  },
+  {
+    "id": 24,
+    "frase": "Sos más fuerte, más sabio y más libre de lo que eras antes. Y ahora llegaste a una encrucijada de tu destino. Es momento de elegir. Es momento de elegir el bien."
+  },
+  {
+    "id": 25,
+    "frase": "Lo que significa tu destino depende de vos."
+  },
+  {
+    "id": 26,
+    "frase": "Si mantenés la mente y el corazón abiertos, algún día encontrarás tu propio destino."
+  }
+]
