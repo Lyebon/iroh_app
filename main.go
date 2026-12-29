@@ -31,7 +31,8 @@ func main() {
 	mux := http.NewServeMux()
 	mux.Handle("/", http.FileServer(http.Dir(dir)))
 
-	mux.HandleFunc("GET /api/frase", handlerFrases)
+	mux.HandleFunc("GET /api/frases", handlerFrases)
+	mux.HandleFunc("POST /api/agregar_frases", handlerAgregar)
 
 	srv := http.Server{
 		Addr:    ":" + port,
@@ -43,22 +44,11 @@ func main() {
 }
 
 func handlerFrases(w http.ResponseWriter, r *http.Request) {
-
-	file, err := os.Open("frases.json")
+	listaFrases, err := abrirArchivo()
 	if err != nil {
 		respondWithError(w, http.StatusInternalServerError, "El archivo no cargo correctamente", err)
 		return
 	}
-	defer file.Close()
-
-	listaFrases := []Frases{}
-	decode := json.NewDecoder(file)
-	err = decode.Decode(&listaFrases)
-	if err != nil {
-		respondWithError(w, http.StatusInternalServerError, "El se descomprimio correctamente", err)
-		return
-	}
-
 	fraseRandom := rand.IntN(len(listaFrases))
 	seleccionada := listaFrases[fraseRandom].Frase
 	respondWithJSON(w, http.StatusOK, FrasesResponse{
@@ -67,27 +57,49 @@ func handlerFrases(w http.ResponseWriter, r *http.Request) {
 
 }
 
-func respondWithError(w http.ResponseWriter, code int, msg string, err error) {
+func handlerAgregar(w http.ResponseWriter, r *http.Request) {
+	listaFrases, err := abrirArchivo()
 	if err != nil {
-		log.Println(err)
-	}
-	if code > 499 {
-		log.Printf("Responding with 5XX error: %s", msg)
-	}
-
-	respondWithJSON(w, code, errorResponse{
-		Error: msg,
-	})
-}
-
-func respondWithJSON(w http.ResponseWriter, code int, payload interface{}) {
-	w.Header().Set("Content-Type", "application/json")
-	dat, err := json.Marshal(payload)
-	if err != nil {
-		log.Printf("Error marshalling JSON: %s", err)
-		w.WriteHeader(500)
+		respondWithError(w, http.StatusInternalServerError, "El archivo no cargo correctamente", err)
 		return
 	}
-	w.WriteHeader(code)
-	w.Write(dat)
+
+	var frase Frases
+
+	decode := json.NewDecoder(r.Body)
+	err = decode.Decode(&frase)
+	if err != nil {
+		respondWithError(w, http.StatusInternalServerError, "El archivo no cargo correctamente", err)
+		return
+	}
+	frase.ID = len(listaFrases)
+
+	nuevaLista := append(listaFrases, frase)
+	archivoMarshal, err := json.Marshal(nuevaLista)
+	if err != nil {
+		respondWithError(w, http.StatusInternalServerError, "El archivo modifico correctamente", err)
+		return
+	}
+
+	err = os.WriteFile("frases.json", archivoMarshal, 0644)
+	if err != nil {
+		respondWithError(w, http.StatusInternalServerError, "El archivo no se guardo correctamente", err)
+		return
+	}
+	respondWithJSON(w, http.StatusAccepted, "")
+}
+
+func abrirArchivo() ([]Frases, error) {
+	file, err := os.Open("frases.json")
+	if err != nil {
+		return []Frases{}, err
+	}
+	defer file.Close()
+
+	listaFrases := []Frases{}
+	decode := json.NewDecoder(file)
+	err = decode.Decode(&listaFrases)
+	if err != nil {
+		return []Frases{}, err
+	}
 }
