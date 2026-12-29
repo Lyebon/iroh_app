@@ -24,3 +24,14 @@ img {
   max-width: 100%;
   border-radius: 8px;
 }
+
+.agregar {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.agregar input {
+  flex: 1;       /* ocupa el espacio libre */
+  min-width: 0;  /* evita que se salga de la tarjeta */
+}

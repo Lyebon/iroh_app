@@ -6,6 +6,7 @@ import (
 	"math/rand/v2"
 	"net/http"
 	"os"
+	"strings"
 )
 
 type Frases struct {
@@ -69,10 +70,15 @@ func handlerAgregar(w http.ResponseWriter, r *http.Request) {
 	decode := json.NewDecoder(r.Body)
 	err = decode.Decode(&frase)
 	if err != nil {
-		respondWithError(w, http.StatusInternalServerError, "El archivo no cargo correctamente", err)
+		respondWithError(w, http.StatusBadRequest, "El archivo no cargo correctamente", err)
 		return
 	}
-	frase.ID = len(listaFrases)
+	if strings.TrimSpace(frase.Frase) == "" {
+		respondWithError(w, http.StatusBadRequest, "El archivo no cargo correctamente", err)
+		return
+	}
+
+	frase.ID = len(listaFrases) + 1
 
 	nuevaLista := append(listaFrases, frase)
 	archivoMarshal, err := json.Marshal(nuevaLista)
@@ -86,7 +92,7 @@ func handlerAgregar(w http.ResponseWriter, r *http.Request) {
 		respondWithError(w, http.StatusInternalServerError, "El archivo no se guardo correctamente", err)
 		return
 	}
-	respondWithJSON(w, http.StatusAccepted, "")
+	respondWithJSON(w, http.StatusCreated, "")
 }
 
 func abrirArchivo() ([]Frases, error) {

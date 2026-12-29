@@ -1,15 +1,15 @@
 const texto = document.getElementById("frases"); // busca el elemento por su id
-const nuevoTexto = document.getElementById("agregar_frases")
+const nuevoTexto = document.getElementById("agregar-frases")
 const boton1 = document.getElementById("boton1");
 const boton2 = document.getElementById("boton2");
 
-async function pedirFrase() {
+async function pedirFrases() {
   const response = await fetch("/api/frases");
   const data = await response.json(); // convierte el JSON en un objeto
-  texto.textContent = data["frases"]/* 2. ¿qué campo de data? */;
+  texto.textContent = data.frase;
 }
 
-async function agregarFrase() {
+async function agregarFrases() {
   const response = await fetch("/api/agregar_frases", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -25,5 +25,5 @@ async function agregarFrase() {
   texto.textContent = "¡Frase agregada!";
 }
 
-boton1.addEventListener("click", pedirFrase); // al hacer click, ejecuta la función
-boton2.addEventListener("click", agregarFrase);
+boton1.addEventListener("click", pedirFrases); // al hacer click, ejecuta la función
+boton2.addEventListener("click", agregarFrases);
