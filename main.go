@@ -102,4 +102,5 @@ func abrirArchivo() ([]Frases, error) {
 	if err != nil {
 		return []Frases{}, err
 	}
+	return listaFrases, err
 }
