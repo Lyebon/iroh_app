@@ -1,12 +1,14 @@
 package main
 
 import (
+	"database/sql"
 	"encoding/json"
 	"log"
-	"math/rand/v2"
 	"net/http"
 	"os"
-	"strings"
+
+	"github.com/Lyebon/iroh_app/internal/database"
+	_ "github.com/lib/pq"
 )
 
 type Frases struct {
@@ -14,19 +16,32 @@ type Frases struct {
 	Frase string `json:"frase"`
 }
 
-type FrasesResponse struct {
-	Frase string `json:"frase"`
-}
-
 type errorResponse struct {
 	Error string `json:"error"`
 }
 
+type apiConfig struct {
+	db   *database.Queries
+	port string
+}
+
 func main() {
+	dbURL := os.Getenv("DB_URL")
+	db, err := sql.Open("postgres", dbURL)
+	dbQueries := database.New(db)
+	if err != nil {
+		log.Fatalf("La base de datos no cargo correctamente %v", err)
+	}
+
 	const dir = "./docs"
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
+	}
+
+	apiCfg := apiConfig{
+		db:   dbQueries,
+		port: port,
 	}
 
 	mux := http.NewServeMux()
@@ -36,63 +51,12 @@ func main() {
 	mux.HandleFunc("POST /api/agregar_frases", handlerAgregar)
 
 	srv := http.Server{
-		Addr:    ":" + port,
+		Addr:    ":" + apiCfg.port,
 		Handler: mux,
 	}
 
 	log.Printf("Serving on port: %s\n", port)
 	log.Fatal(srv.ListenAndServe())
-}
-
-func handlerFrases(w http.ResponseWriter, r *http.Request) {
-	listaFrases, err := abrirArchivo()
-	if err != nil {
-		respondWithError(w, http.StatusInternalServerError, "El archivo no cargo correctamente", err)
-		return
-	}
-	fraseRandom := rand.IntN(len(listaFrases))
-	seleccionada := listaFrases[fraseRandom].Frase
-	respondWithJSON(w, http.StatusOK, FrasesResponse{
-		Frase: seleccionada,
-	})
-
-}
-
-func handlerAgregar(w http.ResponseWriter, r *http.Request) {
-	listaFrases, err := abrirArchivo()
-	if err != nil {
-		respondWithError(w, http.StatusInternalServerError, "El archivo no cargo correctamente", err)
-		return
-	}
-
-	var frase Frases
-
-	decode := json.NewDecoder(r.Body)
-	err = decode.Decode(&frase)
-	if err != nil {
-		respondWithError(w, http.StatusBadRequest, "El archivo no cargo correctamente", err)
-		return
-	}
-	if strings.TrimSpace(frase.Frase) == "" {
-		respondWithError(w, http.StatusBadRequest, "El archivo no cargo correctamente", err)
-		return
-	}
-
-	frase.ID = len(listaFrases) + 1
-
-	nuevaLista := append(listaFrases, frase)
-	archivoMarshal, err := json.Marshal(nuevaLista)
-	if err != nil {
-		respondWithError(w, http.StatusInternalServerError, "El archivo modifico correctamente", err)
-		return
-	}
-
-	err = os.WriteFile("frases.json", archivoMarshal, 0644)
-	if err != nil {
-		respondWithError(w, http.StatusInternalServerError, "El archivo no se guardo correctamente", err)
-		return
-	}
-	respondWithJSON(w, http.StatusCreated, "")
 }
 
 func abrirArchivo() ([]Frases, error) {
